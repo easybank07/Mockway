@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "announcement": {
+      "title": "Announcement",
+      "description": "An announcement or alert broadcasted by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string", "enum": ["announcement", "alert", "badge"] }
+      },
+      "required": ["id", "title", "message", "date", "type"]
+    },
+    "comment": {
+      "title": "Comment",
+      "description": "A student comment on a blog post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "blogId": { "type": "string" },
+        "name": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "blogId", "name", "content", "date"]
+    },
+    "examPattern": {
+      "title": "Exam Pattern",
+      "description": "An exam pattern template defining sections, timer, marking, result, and security settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "logo": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "instructions": { "type": "string" },
+        "languages": { "type": "array" },
+        "isFree": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isTemplate": { "type": "boolean" }
+      },
+      "required": ["id", "name", "category"]
+    },
+    "mockTest": {
+      "title": "Mock Test",
+      "description": "A generated mock test that utilizes an exam pattern.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "patternId": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    }
+  },
+  "firestore": {
+    "/announcements/{announcementId}": {
+      "schema": "announcement",
+      "description": "Public system announcements."
+    },
+    "/blogs/{blogId}/comments/{commentId}": {
+      "schema": "comment",
+      "description": "Comments attached to specific blog posts."
+    },
+    "/patterns/{patternId}": {
+      "schema": "examPattern",
+      "description": "Exam patterns templates library."
+    },
+    "/tests/{testId}": {
+      "schema": "mockTest",
+      "description": "Mock tests stored in the system."
+    }
+  }
+}

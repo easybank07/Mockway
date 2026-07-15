@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Support Announcements collection
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if false; // System only
+    }
+
+    // Support Tests collection
+    match /tests/{testId} {
+      allow read: if true;
+      allow write: if isSignedIn(); // Logged-in users can write in development/admin console
+    }
+
+    // Support Patterns collection
+    match /patterns/{patternId} {
+      allow read: if true;
+      allow write: if isSignedIn(); // Logged-in users can write in development/admin console
+    }
+
+    // Support Comments collection
+    match /blogs/{blogId}/comments/{commentId} {
+      allow read: if true;
+      allow create: if isSignedIn() && 
+                    request.resource.data.name is string && request.resource.data.name.size() <= 100 &&
+                    request.resource.data.content is string && request.resource.data.content.size() <= 1000 &&
+                    request.resource.data.blogId == blogId;
+      allow update, delete: if false;
+    }
+  }
+}

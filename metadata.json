@@ -1,0 +1,6 @@
+{
+  "name": "MockWay",
+  "description": "MockWay is a premium online examination and learning platform with bilingual mock tests, interactive test engine, ebook reader, and administrative dashboards.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
